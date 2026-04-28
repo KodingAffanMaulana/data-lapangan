@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'SIPANTAU JAKON',
-  description: 'Sistem Informasi Monitoring dan Pemantauan Jasa Konstruksi',
+  title: 'DATA LAPANGAN DINAS BINA MARGA DAN BINA KONSTRUKSI',
+  description: 'Sistem Informasi Progress Pekerjaan',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

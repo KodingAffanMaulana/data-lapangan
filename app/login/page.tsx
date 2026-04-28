@@ -58,7 +58,7 @@ export default function LoginPage() {
       <div className="relative z-20 w-full max-w-md backdrop-blur-xl bg-white/20 border border-white/30 rounded-2xl shadow-2xl p-8">
         <div className="mb-6 text-center">
           <h1 className="text-3xl font-bold text-white text-shadow-mauve-900 tracking-wide">
-            SIPANTAU JAKON
+            DATA LAPANGAN
           </h1>
           <p className="text-sm text-white/80 mt-1">Masuk untuk lanjut ke dashboard</p>
         </div>
