@@ -10,24 +10,16 @@ import Image from 'next/image';
 type Role = 'admin' | 'user' | null;
 
 const ruasList = [
-  {
-    name: 'Lempasing - Padang Cermin',
-    slug: 'lempasing-padang-cermin',
-    paket: 3,
-    status: 'Warning',
-  },
-  {
-    name: 'Kota Agung - Wonosobo',
-    slug: 'kota-agung-wonosobo',
-    paket: 5,
-    status: 'On Track',
-  },
-  {
-    name: 'Metro - Trimurjo',
-    slug: 'metro-trimurjo',
-    paket: 4,
-    status: 'Critical',
-  },
+  { name: 'Lempasing - Padang Cermin', slug: 'lempasing-padang-cermin', paket: 3 },
+  { name: 'Kota Agung - Wonosobo', slug: 'kota-agung-wonosobo', paket: 5 },
+  { name: 'Metro - Trimurjo', slug: 'metro-trimurjo', paket: 4 },
+  { name: 'Gedong Tataan - Kedondong', slug: 'gedong-tataan-kedondong', paket: 2 },
+  { name: 'Pringsewu - Pardasuka', slug: 'pringsewu-pardasuka', paket: 3 },
+  { name: 'Sukadana - Labuhan Maringgai', slug: 'sukadana-labuhan-maringgai', paket: 4 },
+  { name: 'Kotabumi - Bukit Kemuning', slug: 'kotabumi-bukit-kemuning', paket: 2 },
+  { name: 'Liwa - Krui', slug: 'liwa-krui', paket: 3 },
+  { name: 'Menggala - Rawajitu', slug: 'menggala-rawajitu', paket: 5 },
+  { name: 'Bandar Jaya - Gunung Sugih', slug: 'bandar-jaya-gunung-sugih', paket: 4 },
 ];
 
 export default function DashboardPage() {
@@ -108,7 +100,7 @@ export default function DashboardPage() {
             <div>
               <h2 className="text-xl font-bold text-slate-900">Dashboard Monitoring Ruas</h2>
               <p className="text-sm text-slate-600">
-                Pilih ruas untuk melihat progres bulanan paket pekerjaan.
+                Daftar ruas jalan dan jumlah paket pekerjaan.
               </p>
             </div>
 
@@ -118,28 +110,39 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* List Ruas */}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ruasList.map((ruas) => (
-              <Link key={ruas.slug} href={`/monitoring-ruas/${ruas.slug}`} className="group block">
-                <div className="relative overflow-hidden rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:bg-amber-50 hover:shadow-md">
-                  <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-[40px] bg-gradient-to-br from-emerald-500 to-teal-500 opacity-15" />
+          {/* Table */}
+          <div className="mt-6 overflow-hidden rounded-2xl border shadow-sm">
+            <div className="overflow-x-auto">
+              <table className="min-w-full text-sm">
+                <thead>
+                  <tr className="bg-orange-700 text-white">
+                    <Th>No</Th>
+                    <Th>Nama Ruas Jalan</Th>
+                    <Th>Jumlah Paket Pekerjaan</Th>
+                    <Th>Aksi</Th>
+                  </tr>
+                </thead>
 
-                  <p className="text-sm text-slate-500">Ruas Jalan</p>
-
-                  <h3 className="mt-1 text-lg font-bold text-slate-900">{ruas.name}</h3>
-
-                  <p className="mt-3 text-sm text-slate-600">{ruas.paket} Paket Pekerjaan</p>
-
-                  <div className="mt-4 flex items-center justify-between">
-                    <StatusBadge status={ruas.status} />
-                    <span className="text-sm font-semibold text-slate-900 group-hover:translate-x-1 transition">
-                      Buka →
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                <tbody>
+                  {ruasList.map((ruas, index) => (
+                    <tr
+                      key={ruas.slug}
+                      className="border-b bg-white hover:bg-slate-50 last:border-0">
+                      <Td>{index + 1}</Td>
+                      <Td>{ruas.name}</Td>
+                      <Td>{ruas.paket} Paket</Td>
+                      <Td>
+                        <Link
+                          href={`/monitoring-ruas/${ruas.slug}`}
+                          className="rounded-lg bg-blue-500 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600">
+                          Detail
+                        </Link>
+                      </Td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </main>
@@ -160,13 +163,10 @@ function Badge({ label, value, color }: { label: string; value: string; color: '
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const cls =
-    status === 'On Track'
-      ? 'bg-green-100 text-green-700'
-      : status === 'Warning'
-        ? 'bg-yellow-100 text-yellow-700'
-        : 'bg-red-100 text-red-700';
+function Th({ children }: { children: React.ReactNode }) {
+  return <th className="px-4 py-3 text-left font-semibold">{children}</th>;
+}
 
-  return <span className={`rounded-full px-3 py-1 text-xs font-semibold ${cls}`}>{status}</span>;
+function Td({ children }: { children: React.ReactNode }) {
+  return <td className="px-4 py-3 text-slate-700">{children}</td>;
 }
